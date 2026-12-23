@@ -90,6 +90,11 @@ test_that("other1: v() function works", {
 
   expect_equal(res2, c("c & d", "a", "b"))
 
+
+  res1 <- v( `c*`, a, b)
+
+  expect_equal(res1, c("c*", "a", "b"))
+
 })
 
 test_that("other2: roundup() function works as expected.", {
