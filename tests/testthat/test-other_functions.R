@@ -521,3 +521,35 @@ test_that("other19: changed() one value works as expected.", {
 })
 
 
+test_that("other20: v() function handles quoted values as expected.", {
+
+  res <- v(nofreq, vardef = "n")
+
+  expect_equal(res, c("nofreq", vardef = "n"))
+
+  res2 <- v(a, "b", 'c')
+
+  expect_equal(res2, c("a", "b", "c"))
+
+  res3 <- v("a", b = "c")
+
+  expect_equal(res3, c("a", b = "c"))
+
+  res4 <- v(a, "", "b c", 'd"e')
+
+  expect_equal(res4, c("a", "", "b c", 'd"e'))
+
+  res5 <- v(a, other = c("A", "B"))
+
+  expect_equal(res5, c("a", other = 'c("A", "B")'))
+
+  expect_equal(v(a, NA_character_, "NA"), c("a", "NA_character_", "NA"))
+  expect_equal(v(a, NA, NA_character_, NA_integer_, NA_real_, NA_complex_),
+               c("a", "NA", "NA_character_", "NA_integer_", "NA_real_", "NA_complex_"))
+  expect_equal(v(a, b = NA_character_), c("a", b = "NA_character_"))
+  expect_equal(v(a, '"n"'), c("a", '"n"'))
+
+})
+
+
+

@@ -117,7 +117,12 @@ v <- function(...) {
   vars_c <- c()
   if (length(vars) > 1) {
     for (i in 2:length(vars)) {
-      vars_c[[length(vars_c) + 1]] <- paste0(deparse(vars[[i]]), combine = "")
+      if (is.character(vars[[i]]) && length(vars[[i]]) == 1 &&
+          !is.na(vars[[i]]) && is.null(names(vars[[i]]))) {
+        vars_c[[length(vars_c) + 1]] <- vars[[i]]
+      } else {
+        vars_c[[length(vars_c) + 1]] <- paste0(deparse(vars[[i]]), combine = "")
+      }
     }
 
   }
