@@ -1,7 +1,7 @@
 Package: common
 Type: Package
 Title: Solutions for Common Problems in Base R
-Version: 1.1.5
+Version: 1.1.6
 Authors@R: c(
     person(given = "David",
            family = "Bosak",
@@ -10,7 +10,11 @@ Authors@R: c(
     person(given = "Duong",
            family = "Tran",
            role = c("ctb"),
-           email = "trand000@aol.com")
+           email = "trand000@aol.com"),
+    person(given = "Mark",
+           family = "Colley",
+           role = c("ctb"),
+           email = "m.colley@ucl.ac.uk")
            )
 Maintainer: David Bosak <dbosak01@gmail.com>
 Description: Contains functions for solving commonly encountered problems while
@@ -31,5 +35,5 @@ Suggests:
 Enhances: base
 Imports: utils
 Config/testthat/edition: 3
-RoxygenNote: 7.3.3
 VignetteBuilder: knitr
+Config/roxygen2/version: 8.1.0

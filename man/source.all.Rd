@@ -175,9 +175,9 @@ attributes(res3)
 # [1] 1
 }
 \seealso{
-Other fileops: 
-\code{\link{Sys.path}()},
-\code{\link{dir.find}()},
-\code{\link{file.find}()}
+Other fileops:
+\code{\link[=Sys.path]{Sys.path()}},
+\code{\link[=dir.find]{dir.find()}},
+\code{\link[=file.find]{file.find()}}
 }
 \concept{fileops}

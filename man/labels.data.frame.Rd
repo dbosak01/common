@@ -73,8 +73,8 @@ labels(df1)
 # list()
 }
 \seealso{
-Other overrides: 
-\code{\link{copy.attributes}()},
-\code{\link{sort.data.frame}()}
+Other overrides:
+\code{\link[=copy.attributes]{copy.attributes()}},
+\code{\link[=sort.data.frame]{sort.data.frame()}}
 }
 \concept{overrides}

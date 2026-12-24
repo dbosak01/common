@@ -48,8 +48,8 @@ labels(dat2)
 # [1] "Displacement"
 }
 \seealso{
-Other overrides: 
-\code{\link{labels.data.frame}()},
-\code{\link{sort.data.frame}()}
+Other overrides:
+\code{\link[=labels.data.frame]{labels.data.frame()}},
+\code{\link[=sort.data.frame]{sort.data.frame()}}
 }
 \concept{overrides}

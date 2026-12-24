@@ -38,8 +38,8 @@ paste0("December 5", supsc("th"))
 paste0("x", supsc("(a+1)"))
 }
 \seealso{
-Other utf8: 
-\code{\link{subsc}()},
-\code{\link{symbol}()}
+Other utf8:
+\code{\link[=subsc]{subsc()}},
+\code{\link[=symbol]{symbol()}}
 }
 \concept{utf8}

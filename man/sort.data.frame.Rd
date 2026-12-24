@@ -135,8 +135,8 @@ dt1
 # Merc 240D         24.4   4 146.7
 }
 \seealso{
-Other overrides: 
-\code{\link{copy.attributes}()},
-\code{\link{labels.data.frame}()}
+Other overrides:
+\code{\link[=copy.attributes]{copy.attributes()}},
+\code{\link[=labels.data.frame]{labels.data.frame()}}
 }
 \concept{overrides}

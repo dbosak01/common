@@ -56,12 +56,12 @@ v1 \%ne\% NA            # TRUE
 1 \%ne\% v1             # TRUE
 }
 \seealso{
-Other operators: 
-\code{\link{\%eq\%}()},
-\code{\link{\%ge\%}()},
-\code{\link{\%gt\%}()},
-\code{\link{\%le\%}()},
-\code{\link{\%lt\%}()},
-\code{\link{\%p\%}()}
+Other operators:
+\code{\link{\%eq\%}},
+\code{\link{\%ge\%}},
+\code{\link{\%gt\%}},
+\code{\link{\%le\%}},
+\code{\link{\%lt\%}},
+\code{\link{\%p\%}}
 }
 \concept{operators}

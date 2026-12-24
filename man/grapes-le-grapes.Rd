@@ -66,12 +66,12 @@ v1 \%le\% d1            # FALSE
 1 \%le\% v1             # FALSE
 }
 \seealso{
-Other operators: 
-\code{\link{\%eq\%}()},
-\code{\link{\%ge\%}()},
-\code{\link{\%gt\%}()},
-\code{\link{\%lt\%}()},
-\code{\link{\%ne\%}()},
-\code{\link{\%p\%}()}
+Other operators:
+\code{\link{\%eq\%}},
+\code{\link{\%ge\%}},
+\code{\link{\%gt\%}},
+\code{\link{\%lt\%}},
+\code{\link{\%ne\%}},
+\code{\link{\%p\%}}
 }
 \concept{operators}

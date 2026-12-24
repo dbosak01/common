@@ -73,8 +73,8 @@ symbol("forall isin notin cup cap and or")
 symbol("2H[2] + O[2] barr 2H[2]O")
 }
 \seealso{
-Other utf8: 
-\code{\link{subsc}()},
-\code{\link{supsc}()}
+Other utf8:
+\code{\link[=subsc]{subsc()}},
+\code{\link[=supsc]{supsc()}}
 }
 \concept{utf8}

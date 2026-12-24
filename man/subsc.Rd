@@ -34,8 +34,8 @@ paste0("December 5", subsc("th"))
 paste0("H", subsc("2"), "SO", subsc("4"))
 }
 \seealso{
-Other utf8: 
-\code{\link{supsc}()},
-\code{\link{symbol}()}
+Other utf8:
+\code{\link[=supsc]{supsc()}},
+\code{\link[=symbol]{symbol()}}
 }
 \concept{utf8}

@@ -1,3 +1,7 @@
+# common 1.1.6
+
+* Handle already-quoted values in `v()` function. 
+
 # common 1.1.5
 
 * Fixed bug in `sort.data.frame()` regarding sorting NAs when sort direction

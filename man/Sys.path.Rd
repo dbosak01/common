@@ -21,9 +21,9 @@ pth
 # [1] "C:/programs/myprogram.R"
 }
 \seealso{
-Other fileops: 
-\code{\link{dir.find}()},
-\code{\link{file.find}()},
-\code{\link{source.all}()}
+Other fileops:
+\code{\link[=dir.find]{dir.find()}},
+\code{\link[=file.find]{file.find()}},
+\code{\link[=source.all]{source.all()}}
 }
 \concept{fileops}
