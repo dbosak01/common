@@ -526,6 +526,25 @@ test_that("other19: changed() one value works as expected.", {
 })
 
 
+test_that("other21: changed() keeps the class of the values.", {
+
+  f <- factor(c("b", "b", "a", "a", NA, NA))
+
+  expect_equal(changed(f), c(TRUE, FALSE, TRUE, FALSE, TRUE, FALSE))
+  expect_equal(changed(f, reverse = TRUE),
+               c(FALSE, TRUE, FALSE, TRUE, FALSE, TRUE))
+  expect_equal(changed(data.frame(f))$f.changed,
+               c(TRUE, FALSE, TRUE, FALSE, TRUE, FALSE))
+
+  f2 <- factor(c("2", "1", "1"), levels = c("2", "1"))
+
+  expect_equal(changed(f2), c(TRUE, TRUE, FALSE))
+
+  expect_equal(changed(as.raw(c(1, 1, 2))), c(TRUE, FALSE, TRUE))
+
+})
+
+
 test_that("other20: v() function handles quoted values as expected.", {
 
   res <- v(nofreq, vardef = "n")
