@@ -497,17 +497,12 @@ changedv <- function(x, reverse = FALSE) {
     vect <- rev(x)
   }
 
-  # Create lag vector
+  # Compare each value with the previous value
   if (length(vect) > 1) {
-    vect_lag <- c(NA, vect[seq(1, length(vect) - 1)])
+    ret <- c(TRUE, !compint(vect[-1], vect[-length(vect)]))
   } else {
-    vect_lag <- c(NA)
+    ret <- TRUE
   }
-
-  # Identify changes
-  ret<- ifelse(compint(vect, vect_lag), FALSE, TRUE)
-
-  ret[1] <- TRUE
 
   if (reverse == TRUE) {
 
