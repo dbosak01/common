@@ -485,3 +485,18 @@ test_that("file16: source.all() returns errors.", {
 })
 
 
+
+test_that("file17: source.all() handles the .R extension in names.", {
+
+  pth <- tempfile()
+  dir.create(pth)
+  for (f in c("my.report.R", "prog1.R", "prog2.r"))
+    writeLines("x <- 1", file.path(pth, f))
+
+  res <- source.all(pth, pattern = "my.report")
+  expect_equal(res$Filename, "my.report.R")
+
+  res <- source.all(pth, exclude = c("my.report.R", "prog2.r"))
+  expect_equal(res$Filename, "prog1.R")
+
+})
