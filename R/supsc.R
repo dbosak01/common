@@ -47,6 +47,11 @@ supsc <- function(x) {
 
   for (item in seq_len(length(spl))) {
 
+     if (is.na(x[item])) {
+       ret[item] <- NA_character_
+       next
+     }
+
      vct <- spl[[item]]
      val <- c()
 

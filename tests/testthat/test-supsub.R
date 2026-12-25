@@ -141,3 +141,12 @@ test_that("sub5: Each element is converted independently.", {
   expect_equal(supsc(c("123", "4", "")), c("\U00B9\U00B2\U00B3", "\U2074", ""))
 
 })
+
+test_that("sub6: Missing values are returned as NA.", {
+
+  expect_equal(subsc(c("1", NA)), c("\U2081", NA))
+  expect_equal(supsc(c("1", NA)), c("\U00B9", NA))
+  expect_equal(subsc(NA), NA_character_)
+  expect_equal(supsc(NA), NA_character_)
+
+})
