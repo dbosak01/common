@@ -1,6 +1,12 @@
 # common 1.1.6
 
 * Handle already-quoted values in `v()` function. 
+* Fixed duplicated results in find.names() when matching multiple patterns.
+* Fixed data frame comparisons on `%eq%`, `%ne%`, `%le%`, `%ge%`, `%lt%`, and `%gt%`
+when some column names differ.
+* Fixed `changed()` when input value is a factor or other class of vector.
+* Fixed `subsc()` and `supsc()` for vectors of different character lengths.
+* Handle NA values on `subsc()` and `supsc()`.
 
 # common 1.1.5
 
