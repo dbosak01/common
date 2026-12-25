@@ -104,7 +104,7 @@
       ret <- FALSE
     } else if (ncol(x1) != ncol(x2)) {
       ret <- FALSE
-    } else if (all(names(x1) != names(x2))) {
+    } else if (!identical(names(x1), names(x2))) {
       ret <- FALSE
     } else {
 
@@ -281,7 +281,7 @@ strong_eq <- Vectorize(function(x1, x2) {
       ret <- FALSE
     } else if (ncol(x1) != ncol(x2)) {
       ret <- FALSE
-    } else if (all(names(x1) != names(x2))) {
+    } else if (!identical(names(x1), names(x2))) {
       ret <- FALSE
     } else {
 
@@ -402,7 +402,7 @@ strong_le <- Vectorize(function(x1, x2) {
       ret <- FALSE
     } else if (ncol(x1) != ncol(x2)) {
       ret <- FALSE
-    } else if (all(names(x1) != names(x2))) {
+    } else if (!identical(names(x1), names(x2))) {
       ret <- FALSE
     } else {
 
@@ -522,7 +522,7 @@ strong_ge <- Vectorize(function(x1, x2) {
       ret <- FALSE
     } else if (ncol(x1) != ncol(x2)) {
       ret <- FALSE
-    } else if (all(names(x1) != names(x2))) {
+    } else if (!identical(names(x1), names(x2))) {
       ret <- FALSE
     } else {
 
@@ -641,7 +641,7 @@ strong_lt <- Vectorize(function(x1, x2) {
       ret <- FALSE
     } else if (ncol(x1) != ncol(x2)) {
       ret <- FALSE
-    } else if (all(names(x1) != names(x2))) {
+    } else if (!identical(names(x1), names(x2))) {
       ret <- FALSE
     } else {
 

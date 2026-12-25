@@ -289,3 +289,26 @@ test_that("operators9: %gt% operator is working as expected.", {
 
 })
 
+
+test_that("operators10: data frames with one different column name are not equal.", {
+
+  d1 <- data.frame(A = 1, B = 2)
+  d2 <- data.frame(A = 1, C = 2)
+  d3 <- data.frame(A = 2, C = 3)
+
+  expect_equal(d1 %eq% d2, FALSE)
+  expect_equal(d1 %ne% d2, TRUE)
+  expect_equal(d1 %le% d2, FALSE)
+  expect_equal(d1 %ge% d2, FALSE)
+  expect_equal(d1 %lt% d3, FALSE)
+  expect_equal(d3 %gt% d1, FALSE)
+
+  # Missing names and data frames without columns
+  names(d1)[2] <- NA
+
+  expect_equal(d1 %eq% d1, TRUE)
+  expect_equal(d1 %eq% d2, FALSE)
+  expect_equal(data.frame() %eq% data.frame(), TRUE)
+
+})
+
