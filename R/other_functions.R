@@ -227,12 +227,12 @@ find.names <- function(x, pattern = NULL, exclude = NULL,
 
     srch <- glob2rx(pattern)
 
-    tmp2 <- c()
+    # Collect positions, so that a name that matches two patterns is kept once
+    pos <- c()
     for (sr in srch) {
-      tmp1 <- ret[grepl(sr, ret, ignore.case = ignore.case)]
-      tmp2 <- append(tmp2, tmp1)
+      pos <- append(pos, grep(sr, ret, ignore.case = ignore.case))
     }
-    ret <- tmp2
+    ret <- ret[unique(pos)]
 
   }
 
