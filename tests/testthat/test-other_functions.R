@@ -199,6 +199,18 @@ test_that("other3: find.names() works as expected.", {
 })
 
 
+test_that("other22: find.names() returns a name once for several patterns.", {
+
+  expect_equal(find.names(mtcars, c("c*", "*b")), c("cyl", "carb"))
+  expect_equal(find.names(mtcars, c("d*", "*t")), c("disp", "drat", "wt"))
+
+  # Repeated names in the input are kept
+  expect_equal(find.names(c("a1", "a1", "b1"), c("a*", "*1")),
+               c("a1", "a1", "b1"))
+
+})
+
+
 test_that("other4: Test that copy.attributes parameter checks work.", {
 
   lst <- list()
