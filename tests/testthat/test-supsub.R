@@ -134,3 +134,10 @@ test_that("sub4: Non-character arguments turned to character without error.", {
 
 })
 
+
+test_that("sub5: Each element is converted independently.", {
+
+  expect_equal(subsc(c("123", "4", "")), c("\U2081\U2082\U2083", "\U2084", ""))
+  expect_equal(supsc(c("123", "4", "")), c("\U00B9\U00B2\U00B3", "\U2074", ""))
+
+})

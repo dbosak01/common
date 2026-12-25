@@ -30,7 +30,6 @@
 subsc <- function(x) {
 
   ret <- c()
-  val <- c()
 
   if (!is.character(x)) {
     x <- as.character(x)
@@ -44,6 +43,7 @@ subsc <- function(x) {
   for (item in seq_len(length(spl))) {
 
     vct <- spl[[item]]
+    val <- c()
 
     for (pos in seq_len(length(vct))) {
 
