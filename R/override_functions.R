@@ -305,7 +305,8 @@ sort.data.frame <- function(x, decreasing = FALSE, ..., by = NULL,
   tmp <- as.data.frame(tmp, stringsAsFactors = FALSE)
 
   # Get row order
-  ord <- do.call('order', tmp)
+  # Unnamed, so that column names are not matched to arguments of order()
+  ord <- do.call('order', unname(tmp))
 
   if (index.return) {
     ret <- ord

@@ -4,6 +4,7 @@
 * Fixed duplicated results in find.names() when matching multiple patterns.
 * Fixed data frame comparisons on `%eq%`, `%ne%`, `%le%`, `%ge%`, `%lt%`, and `%gt%`
 when some column names differ.
+* Fixed `sort.data.frame()` on columns named `method`, `decreasing`, or `na.last`.
 * Fixed `changed()` when input value is a factor or other class of vector.
 * Fixed `copy.attributes()` changing the values of factors with different levels.
 * Fixed `subsc()` and `supsc()` for vectors of different character lengths.
