@@ -259,6 +259,35 @@ test_that("file8: Sys.path() works as expected.", {
 })
 
 
+test_that("file8b: Sys.path() works for programs run from the command line.", {
+
+  pth <- file.path(tempfile("my dir"), "my prog.R")
+  dir.create(dirname(pth))
+
+  # The program contains a copy of Sys.path().  It prints the result for a
+  # normal terminal and for a VSCode terminal.
+  Sys.path <- common::Sys.path
+  dump("Sys.path", pth)
+  cat("for (term in c('', 'vscode')) {",
+      "  Sys.setenv(TERM_PROGRAM = term)",
+      "  cat(Sys.path(), '\\n', sep = '')",
+      "}", file = pth, sep = "\n", append = TRUE)
+
+  run <- function(cmd, ...) {
+    system2(file.path(R.home("bin"), cmd), c("--vanilla", ...), stdout = TRUE)
+  }
+
+  expected <- rep(normalizePath(pth, "/"), 2)
+
+  expect_equal(run("Rscript", shQuote(pth)), expected)
+  expect_equal(run("Rscript", shQuote(pth), "--file=data.csv"), expected)
+  expect_equal(run("R", "--no-echo", "-f", shQuote(pth)), expected)
+
+  unlink(dirname(pth), recursive = TRUE)
+
+})
+
+
 
 test_that("file9: source.all() no params works as expected.", {
 
