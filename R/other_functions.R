@@ -260,6 +260,7 @@ find.names <- function(x, pattern = NULL, exclude = NULL,
 #' do not need identical structures. The matching occurs by column name,
 #' not position.  Any existing attributes on the target data frame
 #' that do not match the source data frame will be retained unaltered.
+#' Factors on the target data frame keep their levels.
 #' @param source A data frame to copy attributes from.
 #' @param target A data frame to copy attributes to.
 #' @returns The data frame in the \code{target} parameter, with updated
@@ -336,12 +337,7 @@ copy.attributes <- function(source, target) {
       for (at in names(att)) {
 
         # Don't break factors
-        if ("factor" %in% class(ret[[nm]]) & at == "levels") {
-
-          if (length(att[[at]]) ==  length(attr(ret[[nm]], at)))
-            attr(ret[[nm]], at) <- att[[at]]
-
-        } else {
+        if (!("factor" %in% class(ret[[nm]]) & at == "levels")) {
 
           attr(ret[[nm]], at) <- att[[at]]
         }

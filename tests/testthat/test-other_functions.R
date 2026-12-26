@@ -283,6 +283,26 @@ test_that("other6: copy.attributes() works with factor", {
 
 })
 
+test_that("other6b: copy.attributes() keeps factor values", {
+
+  dat1 <- data.frame(col1 = factor(c("a", "b")), col2 = factor(c("a", "b")))
+
+  labels(dat1) <- list(col1 = "Column 1",
+                       col2 = "Column 2")
+
+  # Same levels in a different order, and different levels
+  dat2 <- data.frame(col1 = factor(c("a", "b"), levels = c("b", "a")),
+                     col2 = factor(c("x", "y")))
+
+  res <- copy.attributes(dat1, dat2)
+
+  expect_equal(as.character(res$col1), c("a", "b"))
+  expect_equal(as.character(res$col2), c("x", "y"))
+  expect_equal(attr(res$col1, "label"), "Column 1")
+  expect_equal(attr(res$col2, "label"), "Column 2")
+
+})
+
 test_that("other7: v() function names work as expected.", {
 
   res <- v(fork, bork, spork = A, hammy = c(1, 2, 3), other = c("A", "B", "C"))
