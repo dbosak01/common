@@ -180,6 +180,21 @@ test_that("override3: Sort retains df attributes", {
 })
 
 
+test_that("override3b: Sort works on columns named like order() arguments", {
+
+  for (nm in c("method", "decreasing", "na.last")) {
+
+    df <- data.frame(c("b", "a", "b"), x = c(3, 2, 1))
+    names(df)[1] <- nm
+
+    res <- sort(df, by = c(nm, "x"))
+
+    expect_equal(res$x, c(2, 1, 3))
+  }
+
+})
+
+
 test_that("override4: Sort of two factors works as expected.", {
 
   prtsp <- prt
