@@ -22,6 +22,7 @@ to each column.  The column order does not matter, and the data frames
 do not need identical structures. The matching occurs by column name,
 not position.  Any existing attributes on the target data frame
 that do not match the source data frame will be retained unaltered.
+Factors on the target data frame keep their levels.
 }
 \examples{
 # Prepare data
