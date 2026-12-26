@@ -9,6 +9,8 @@ when some column names differ.
 * Fixed `copy.attributes()` changing the values of factors with different levels.
 * Fixed `subsc()` and `supsc()` for vectors of different character lengths.
 * Handle NA values on `subsc()` and `supsc()`.
+* Fixed `source.all()` for `exclude` values with a ".R" extension, and for
+`pattern` values that contain ".r" inside the name.
 
 # common 1.1.5
 

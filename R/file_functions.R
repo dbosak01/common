@@ -561,7 +561,7 @@ source.all <- function(path = ".", pattern = NULL, exclude = NULL,
 
   } else {
 
-    mpt <- grepl(".r", tolower(pattern), fixed = TRUE)
+    mpt <- grepl("\\.r$", pattern, ignore.case = TRUE)
     if (any(mpt == FALSE)) {
       for (i in seq_len(length(mpt))) {
         if (mpt[i] == FALSE) {
@@ -587,7 +587,8 @@ source.all <- function(path = ".", pattern = NULL, exclude = NULL,
   # Perform exclusions
   if (!is.null(fnms) & !is.null(exclude)) {
 
-    excl <- glob2rx(exclude)
+    # Names are compared without extension, so remove it here as well
+    excl <- glob2rx(sub("\\.r$", "", exclude, ignore.case = TRUE))
 
     for (ex in excl) {
       tmpnms <- fnms
