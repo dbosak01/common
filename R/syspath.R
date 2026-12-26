@@ -243,7 +243,10 @@ Sys.path <- function() {
         if (debug)
           message("vscode call found:" %p% ret)
 
-      } else {
+      }
+
+      # Programs run in a VSCode terminal also get here
+      if (is.null(ret)) {
 
         # Try RStudio running in batch mode
         sret <- tryCatch({
@@ -265,6 +268,9 @@ Sys.path <- function() {
           # Parse command line to pull out file argument
           argv <- commandArgs()
 
+          # Arguments after --args belong to the program
+          argv <- argv[cumsum(argv == "--args") == 0]
+
           # Try to find --file=
           pos <- grep("--file=", argv, fixed = TRUE)
           if (length(pos) > 0) {
@@ -280,12 +286,12 @@ Sys.path <- function() {
 
 
           if (is.null(sret)) {
-            # Try to find -f
-            pos <- grep("-f ", argv, fixed = TRUE)
+            # Try to find -f, which is followed by the file name
+            pos <- which(argv == "-f")
             if (length(pos) > 0) {
               if (length(pos) == 1) {
 
-                sret <- trimws(sub("-f ", "", argv[pos], fixed = TRUE))
+                sret <- argv[pos + 1]
               } else {
 
                 sret <- NULL
@@ -297,7 +303,8 @@ Sys.path <- function() {
 
           ret <- NULL
           if (!is.null(sret)) {
-            ret <- sret
+            # R on Linux and macOS replaces spaces in the file name with ~+~
+            ret <- gsub("~+~", " ", sret, fixed = TRUE)
           }
 
 

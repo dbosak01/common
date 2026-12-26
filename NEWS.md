@@ -1,6 +1,8 @@
 # common 1.1.6
 
 * Handle already-quoted values in `v()` function. 
+* Fixed `Sys.path()` for programs run with `R -f` or `R CMD BATCH`, from the VSCode
+terminal, with spaces in the path, or with a `--file=` argument of their own.
 * Fixed duplicated results in find.names() when matching multiple patterns.
 * Fixed data frame comparisons on `%eq%`, `%ne%`, `%le%`, `%ge%`, `%lt%`, and `%gt%`
 when some column names differ.
